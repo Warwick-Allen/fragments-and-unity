@@ -14,3 +14,8 @@
   width: 0.75em;
 }
 
+/* to indicate my (non-AI) words */
+.my {
+  font-style: italic;
+  display: none;
+}

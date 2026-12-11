@@ -28,14 +28,20 @@
             </div><br />
             <div class="poem-body"><span class="song-segment">[Stanza
                 1]</span><br />
-              <div class="poem-line">Each <span class="ai">unblemished</span>
-                morningtide,</div>
+              <div class="poem-line">Each <span
+                  class="poetic-alternatives ai">unblemished</span><span
+                  class="poetic-alternatives my">unspoiled</span> morningtide,
+              </div>
               <div class="poem-line">I will beat that Mr Hyde.</div>
               <div class="poem-line">I will thrash his filthy hide,</div>
-              <div class="poem-line">till <span class="ai">at last the</span>
-                old man&#39;s died.</div>
-              <div class="poem-line">Somehow, <span class="ai">though
-                  I&#39;ve</span> tried <span class="ai">and tried</span>,</div>
+              <div class="poem-line">till <span class="ai">at last</span> <span
+                  class="poetic-alternatives ai">the</span><span
+                  class="poetic-alternatives my">that</span> old man&#39;s died.
+              </div>
+              <div class="poem-line">Somehow, though <span
+                  class="poetic-alternatives ai">I&#39;ve</span><span
+                  class="poetic-alternatives my">I</span> tried <span
+                  class="ai">and tried</span>,</div>
               <div class="poem-line">old man Hyde&#39;s still by my side.</div>
               <br /><span class="song-segment">[Interlude]</span><br />
               <div class="poem-line">Words for life, the words to save,</div>
@@ -43,25 +49,38 @@
               <br /><span class="song-segment">[Stanza 2]</span><br />
               <div class="poem-line">I&#39;ve no strength to put to death</div>
               <div class="poem-line">that old man of <span
-                  class="ai">sinful</span> flesh:</div>
-              <div class="poem-line">vain <span class="ai">is all my
-                  righteousness</span>.</div>
+                  class="poetic-alternatives ai">sinful</span><span
+                  class="poetic-alternatives my">dirty</span> flesh:</div>
+              <div class="poem-line"><span
+                  class="poetic-alternatives ai">vain</span><span
+                  class="poetic-alternatives my">my vain effort</span> is <span
+                  class="poetic-alternatives ai">all my
+                  righteousness</span><span
+                  class="poetic-alternatives my">useless</span>.</div>
               <div class="poem-line"><span class="ai">All</span> my freedom
                 he&#39;d repress,</div>
-              <div class="poem-line">cling<span class="ai">ing</span> to me
-                <span class="ai">still</span>, unless</div>
-              <div class="poem-line">I <span class="ai">can doff</span> him and
-                re-dress…</div><br /><span class="song-segment">[Stanza
-                3]</span><br />
-              <div class="poem-line">Don <span class="ai">a robe
-                  that&#39;s</span> not my own,</div>
+              <div class="poem-line"><span
+                  class="poetic-alternatives ai">clinging</span><span
+                  class="poetic-alternatives my">clings</span> to me <span
+                  class="ai">still</span>, unless</div>
+              <div class="poem-line">I <span class="poetic-alternatives ai">can
+                  doff him</span><span class="poetic-alternatives my">put him
+                  off</span> and re-dress…</div><br /><span
+                class="song-segment">[Stanza 3]</span><br />
+              <div class="poem-line">Don <span class="poetic-alternatives ai">a
+                  robe that&#39;s</span><span class="poetic-alternatives my">the
+                  clothes</span> not my own,</div>
               <div class="poem-line">which no mortal hands have sewn,</div>
-              <div class="poem-line">gift from Him <span class="ai">upon</span>
-                the throne:</div>
+              <div class="poem-line">gift from Him <span
+                  class="poetic-alternatives ai">upon</span><span
+                  class="poetic-alternatives my">on</span> the throne:</div>
               <div class="poem-line">wedding clothes and <span
-                  class="ai">new-name</span> stone.</div>
-              <div class="poem-line">Dressed <span class="ai">thus</span> for
-                the long road home,</div>
+                  class="poetic-alternatives ai">new-name</span><span
+                  class="poetic-alternatives my">a white</span> stone.</div>
+              <div class="poem-line">Dressed <span
+                  class="poetic-alternatives ai">thus</span><span
+                  class="poetic-alternatives my">such</span> for the long road
+                home,</div>
               <div class="poem-line">that old man&#39;s no longer known.</div>
             </div>
             <ul class="poem-labels">
@@ -70,6 +89,9 @@
               </li>
               <li><a class="poem-label"
                   href="../all-poems.html?scope=labels&amp;q=sin">sin</a></li>
+              <li><a class="poem-label"
+                  href="../all-poems.html?scope=labels&amp;q=ai-coauthored">ai-coauthored</a>
+              </li>
             </ul>
             <div class="song-link" id="song--old-mr-hyde">
               <div class="song-item song-item--audiomack song-item-embed">
@@ -109,12 +131,29 @@
                 document.getElementById('poem--old-mr-hyde')
                   .getElementsByTagName('input')[0].addEventListener('change',
                     function(event) {
-                      const ai_elements = document.getElementById(
-                        'poem--old-mr-hyde').getElementsByClassName("ai");
-                      const visibility = event.target.checked ? 'hidden' :
+                      const poem_elements = document.getElementById(
+                        'poem--old-mr-hyde');
+                      const ai_elements = poem_elements.getElementsByClassName(
+                        "ai");
+                      const ai_visibility = event.target.checked ? 'hidden' :
                         'visible';
                       for (var i = 0; i < ai_elements.length; i++) {
-                        ai_elements[i].style.visibility = visibility;
+                        ai_elements[i].style.visibility = ai_visibility;
+                      }
+                      const my_elements = poem_elements.getElementsByClassName(
+                        "my");
+                      const ai_display = event.target.checked ? 'none' : '';
+                      const my_display = event.target.checked ? 'inline' :
+                        'none';
+                      for (var i = 0; i < my_elements.length; i++) {
+                        var my = my_elements[i];
+                        my.style.display = my_display;
+                        // Only an .ai span immediately before this .my span is replaced.
+                        var prev = my.previousSibling;
+                        if (prev && prev.nodeType === Node.ELEMENT_NODE && prev
+                          .matches('.ai')) {
+                          prev.style.display = ai_display;
+                        }
                       }
                     });
               </script>

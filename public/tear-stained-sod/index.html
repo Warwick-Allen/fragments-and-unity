@@ -145,12 +145,29 @@
                 document.getElementById('poem--tear-stained-sod')
                   .getElementsByTagName('input')[0].addEventListener('change',
                     function(event) {
-                      const ai_elements = document.getElementById(
-                        'poem--tear-stained-sod').getElementsByClassName("ai");
-                      const visibility = event.target.checked ? 'hidden' :
+                      const poem_elements = document.getElementById(
+                        'poem--tear-stained-sod');
+                      const ai_elements = poem_elements.getElementsByClassName(
+                        "ai");
+                      const ai_visibility = event.target.checked ? 'hidden' :
                         'visible';
                       for (var i = 0; i < ai_elements.length; i++) {
-                        ai_elements[i].style.visibility = visibility;
+                        ai_elements[i].style.visibility = ai_visibility;
+                      }
+                      const my_elements = poem_elements.getElementsByClassName(
+                        "my");
+                      const ai_display = event.target.checked ? 'none' : '';
+                      const my_display = event.target.checked ? 'inline' :
+                        'none';
+                      for (var i = 0; i < my_elements.length; i++) {
+                        var my = my_elements[i];
+                        my.style.display = my_display;
+                        // Only an .ai span immediately before this .my span is replaced.
+                        var prev = my.previousSibling;
+                        if (prev && prev.nodeType === Node.ELEMENT_NODE && prev
+                          .matches('.ai')) {
+                          prev.style.display = ai_display;
+                        }
                       }
                     });
               </script>
